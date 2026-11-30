@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Mandala Bakti - Profil Sekolah</title>
+    <style>
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        html { scroll-behavior: smooth; } /* Agar scroll halus saat klik menu */
+        body { background: #f4f6f9; color: #1a2332; line-height: 1.6; }
+
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            padding: 16px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; color: #1e3a8a; }
+        .logo-icon {
+            width: 44px; height: 44px; background: #1e3a8a; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;
+        }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #4a5568; font-weight: 500; font-size: 15px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #1e3a8a; }
+        .btn-admin { padding: 8px 20px; background: white; border: 1px solid #e2e8f0; border-radius: 20px; font-weight: 600; cursor: pointer; }
+
+        /* General Section Styles */
+        section { padding: 80px 60px; max-width: 1300px; margin: 0 auto; scroll-margin-top: 80px; }
+        
+        /* Hero / Beranda */
+        .hero {
+            min-height: 80vh;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+            padding-top: 60px; padding-bottom: 60px;
+        }
+        .hero-left .subtitle { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #2563eb; text-transform: uppercase; margin-bottom: 12px; }
+        .hero-left h1 { font-size: 46px; font-weight: 800; line-height: 1.15; color: #1e293b; margin-bottom: 20px; }
+        .hero-left p { font-size: 16px; color: #64748b; margin-bottom: 28px; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 14px; }
+        .btn-primary { padding: 14px 28px; background: #1e3a8a; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-block;}
+        .btn-primary:hover { background: #172554; }
+        .btn-secondary { padding: 14px 28px; background: white; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;}
+
+        /* Stats Card */
+        .stats-card {
+            background: white; border-radius: 16px; padding: 36px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;
+        }
+        .stats-badge { display: inline-block; padding: 5px 12px; background: #dbeafe; color: #1e3a8a; border-radius: 16px; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; }
+        .stats-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; color: #1e293b; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .stat-item { padding: 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #f1f5f9; }
+        .stat-item .number { font-size: 28px; font-weight: 800; color: #1e3a8a; margin-bottom: 2px; }
+        .stat-item .label { font-size: 13px; color: #64748b; }
+
+        /* Section Headers */
+        .section-header { margin-bottom: 36px; }
+        .section-header .label { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #2563eb; text-transform: uppercase; margin-bottom: 10px; }
+        .section-header h2 { font-size: 28px; font-weight: 800; color: #1e293b; margin-bottom: 8px; }
+        .section-header p { font-size: 15px; color: #64748b; }
+
+        /* Grid Layouts */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+        /* Cards (Teacher & Program) */
+        .card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f1f5f9;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+        
+        /* FOTO GURU — Portrait 3:4 */
+.teacher-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    background-color: #e2e8f0;
+    display: block;
+}
+
+/* FOTO PROGRAM — tetap landscape */
+.card-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background-color: #e2e8f0;
+    display: block;
+}
+
+        
+        .card-content { padding: 24px; }
+        .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .badge { padding: 5px 12px; background: #f1f5f9; color: #475569; border-radius: 16px; font-size: 11px; font-weight: 700; }
+        .item-name { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 6px; }
+        .item-position { font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+        .item-subject { font-size: 13px; font-weight: 700; color: #2563eb; margin-bottom: 14px; }
+        .item-desc { font-size: 13px; line-height: 1.6; color: #64748b; }
+
+        /* WhatsApp Float */
+        .wa-float {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #25d366; color: white; padding: 12px 20px; border-radius: 30px;
+            display: flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); z-index: 99; transition: 0.2s;
+        }
+        .wa-float:hover { transform: scale(1.05); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 40px 24px; }
+            .hero-left h1 { font-size: 34px; }
+            .navbar { padding: 16px 24px; }
+            .nav-links { display: none; } /* Sembunyikan menu di HP untuk simpelnya */
+            section { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo-sekolah.png" alt="Logo Sekolah" style="width: 44px; height: 44px; border-radius: 8px;">
+            <div>SMK MANDALA BAKTI</div>
+        </div>
+        <ul class="nav-links">
+            <!-- Link menuju ID section masing-masing -->
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#sdm">SDM</a></li>
+            <li><a href="#program">Program</a></li>
+            <!-- Kontak Dihapus -->
+        </ul>
+        <button class="btn-admin">Admin</button>
+    </nav>
+
+    <!-- SECTION: BERANDA -->
+    <section id="beranda" class="hero">
+        <div class="hero-left">
+            <div class="subtitle">SELAMAT DATANG</div>
+            <h1>Membentuk Generasi Unggul & Berteknologi</h1>
+            <p>Selamat datang di website resmi SMK Mandala Bakti. Pusat informasi terkini mengenai kegiatan sekolah, prestasi siswa, dan tenaga pengajar profesional.</p>
+            <div class="hero-buttons">
+                <a href="#program" class="btn-primary">Lihat Jurusan</a>
+                <a href="#sdm" class="btn-secondary">Guru Kami</a>
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <span class="stats-badge">INFO TERKINI</span>
+            <h2>Statistik Sekolah</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">1200+</div>
+                    <div class="label">Siswa Aktif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">6</div>
+                    <div class="label">Program Keahlian</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">50+</div>
+                    <div class="label">Guru & Staff</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">A</div>
+                    <div class="label">Akreditasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: TENTANG -->
+    <section id="tentang">
+        <div class="section-header">
+            <div class="label">PROFIL SEKOLAH</div>
+            <h2>Tentang SMK Mandala Bakti</h2>
+        </div>
+        <div style="background: white; padding: 40px; border-radius: 16px; border: 1px solid #f1f5f9;">
+            <p style="font-size: 18px; margin-bottom: 20px;">
+                <strong>SMK Mandala Bakti</strong> adalah sekolah menengah kejuruan yang berkomitmen penuh dalam mencetak lulusan yang siap kerja, cerdas, dan berkarakter. 
+            </p>
+            <p style="color: #64748b; margin-bottom: 20px;">
+                Sebagai <strong>sekolah berbasis teknologi</strong>, kami mengintegrasikan pembelajaran digital dalam setiap mata pelajaran. Fasilitas laboratorium komputer modern, akses internet berkecepatan tinggi, dan kurikulum yang selalu diperbarui sesuai kebutuhan industri menjadi prioritas utama kami.
+            </p>
+            <p style="color: #64748b;">
+                Kami percaya bahwa teknologi bukan hanya alat, tetapi jembatan menuju masa depan yang lebih cerah bagi setiap siswa. Dengan dukungan tenaga pendidik profesional, SMK Mandala Bakti siap mengantarkan siswa menuju kesuksesan global.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION: SDM (DAFTAR GURU) -->
+<section id="sdm">
+    <div class="section-header">
+        <div class="label">SUMDAYA MANUSIA</div>
+        <h2>Tenaga Pendidik Profesional</h2>
+        <p>Guru-guru berpengalaman yang mendampingi proses belajar.</p>
+    </div>
+
+    <div class="grid-container">
+
+        <!-- GURU 1 -->
+        <div class="card">
+            <img src="pak_alcyone.jpg" alt="Foto Guru" class="teacher-photo">
+            <div class="card-content">
+                <div class="card-meta"><span class="badge">Guru Mapel</span></div>
+                <div class="item-name">Alcyone Kazuya Honggo, S.Si</div>
+                <div class="item-position">Pengajar Fisika & Matematika</div>
+                <div class="item-desc">Mendorong siswa memahami cara kerja alam semesta dan mengasah logika pemecahan masalah melalui eksplorasi konsep Fisika dan Matematika secara nyata, bukan sekadar hafalan rumus.</div>
+            </div>
+        </div>
+
+        <!-- GURU 2 -->
+        <div class="card">
+            <img src="pak_dimas.jpg" alt="Foto Guru" class="teacher-photo">
+            <div class="card-content">
+                <div class="card-meta"><span class="badge">Guru Mapel</span></div>
+                <div class="item-name">Dimas Hadi Hidayat, S.Kom</div>
+                <div class="item-position">Pengajar Bahasa Inggris & Komputer</div>
+                <div class="item-desc">Mengubah cara belajar siswa dengan menggabungkan kemampuan logika komputasi dan komunikasi Bahasa Inggris aktif langsung ke dalam praktik nyata sehari-hari.</div>
+            </div>
+        </div>
+
+        <!-- GURU 3 -->
+        <div class="card">
+            <img src="pak_evender.jpg" alt="Foto Guru" class="teacher-photo">
+            <div class="card-content">
+                <div class="card-meta"><span class="badge">Guru Mapel</span></div>
+                <div class="item-name">Evender Affan Abdurahman, S.E</div>
+                <div class="item-position">Pengajar Sejarah & Ekonomi</div>
+                <div class="item-desc">Membantu siswa belajar dari pengalaman masa lalu lewat Sejarah dan membangun kemandirian finansial lewat Ekonomi dengan metode diskusi yang aktif dan relevan.</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+   <!-- SECTION: PROGRAM (6 PELAJARAN/JURUSAN) -->
+<section id="program">
+    <div class="section-header">
+        <div class="label">PROGRAM KEAHLIAN</div>
+        <h2>Kurikulum & Mata Pelajaran Unggulan</h2>
+        <p>Enam fokus pembelajaran utama untuk membekali skill siswa.</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- Program 1: Matematika -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?w=500&auto=format&fit=crop&q=60" alt="Matematika" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Matematika Terapan</div>
+                <div class="item-desc">Fokus pada logika, aljabar, dan kalkulus dasar untuk analisis teknik.</div>
+            </div>
+        </div>
+
+        <!-- Program 2: Fisika -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=500&auto=format&fit=crop&q=60" alt="Fisika" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Fisika Dasar</div>
+                <div class="item-desc">Mempelajari mekanika, listrik, dan termodinamika dalam praktik industri.</div>
+            </div>
+        </div>
+
+        <!-- Program 3: Bahasa Inggris -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=60" alt="Bahasa Inggris" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Bahasa Inggris Bisnis</div>
+                <div class="item-desc">Komunikasi profesional dan bahasa teknis untuk lingkungan kerja global.</div>
+            </div>
+        </div>
+
+        <!-- Program 4: Komputer -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&auto=format&fit=crop&q=60" alt="Komputer" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Teknologi Informasi</div>
+                <div class="item-desc">Literasi digital, pengoperasian software office, dan dasar pemrograman.</div>
+            </div>
+        </div>
+
+        <!-- Program 5: Sejarah -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1533669955142-6a73332af4db?w=500&auto=format&fit=crop&q=60" alt="Sejarah" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Sejarah & Kewarganegaraan</div>
+                <div class="item-desc">Menanamkan nilai nasionalisme dan pemahaman sejarah bangsa.</div>
+            </div>
+        </div>
+
+        <!-- Program 6: Ekonomi -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=500&auto=format&fit=crop&q=60" alt="Ekonomi" class="card-image">
+            <div class="card-content">
+                <div class="item-name">Akuntansi & Ekonomi</div>
+                <div class="item-desc">Dasar pengelolaan keuangan pribadi dan bisnis serta prinsip pasar.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/6281617770223" class="wa-float" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat Admin
+    </a>
+
+    <script>
+        // Animasi card muncul saat scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
